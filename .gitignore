@@ -1,0 +1,26 @@
+# PHP dependencies
+/vendor/
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# Logs, cache, and temporary files
+*.log
+/storage/
+/cache/
+/tmp/
+
+# Local database files / dumps (if any)
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+
+# Environment / IDE / OS files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

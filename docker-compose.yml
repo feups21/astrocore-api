@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: astro_core_app
+    ports:
+      - "8080:80"
+    environment:
+      JWT_SECRET: "astro_core_secret_key_123"
+      DB_HOST: "db"
+      DB_NAME: "astro_core"
+      DB_USER: "astro_user"
+      DB_PASSWORD: "astro_password"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    restart: always
+
+  db:
+    image: mysql:8.0
+    container_name: astro_core_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: astro_core
+      MYSQL_USER: astro_user
+      MYSQL_PASSWORD: astro_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    restart: always
+
+volumes:
+  db_data:
